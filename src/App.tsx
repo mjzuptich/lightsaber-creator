@@ -1,41 +1,61 @@
 import { useState } from 'react';
-import { emitter, switches, body, pommel } from "./data/parts";
-import Emitter from './Emitter';
-import Switch from './Switch';
-import Body from './Body';
-import Pommel from './Pommel';
+import { saberParts, type PartType, type SelectedSaberParts } from "./data/parts";
 import BuildSummary from './BuildSummary';
+import SaberPart from './SaberPart';
 import './App.scss'
 
-
-
 function App() {
-  const finishes = [...new Set(emitter.map((part) => part.finish))];
-  const emitterNames = [...new Set(emitter.map((part) => part.name))];
-  const switchNames = [...new Set(switches.map((part) => part.name))];
-  const bodyNames = [...new Set(body.map((part) => part.name))];
-  const pommelNames = [...new Set(pommel.map((part) => part.name))];
-
-
+  const finishes = [...new Set(saberParts.emitter.map((part) => part.finish))];
+  const emitterNames = [...new Set(saberParts.emitter.map((part) => part.name))];
+  const switchNames = [...new Set(saberParts.switches.map((part) => part.name))];
+  const bodyNames = [...new Set(saberParts.body.map((part) => part.name))];
+  const pommelNames = [...new Set(saberParts.pommel.map((part) => part.name))];
 
   const [selectedFinish, setSelectedFinish] = useState(finishes[0]);
-  const [selectedEmitterFinish, setSelectedEmitterFinish] = useState("chrome");
-  const [selectedEmitterName, setSelectedEmitterName] = useState(emitterNames[0]);
-  const [selectedSwitchName, setSelectedSwitchName] = useState(switchNames[0]);
-  const [selectedSwitchFinish, setSelectedSwitchFinish] = useState("standard");
-  const [selectedBodyFinish, setSelectedBodyFinish] = useState("chrome");
-  const [selectedBodyName, setSelectedBodyName] = useState(bodyNames[0]);
-  const [selectedPommelName, setSelectedPommelName] = useState(pommelNames[0]);
-  const [selectedPommelFinish, setSelectedPommelFinish] = useState("chrome");
 
-  const availableEmitterFinishes = emitter.filter((part) => part.name === selectedEmitterName).map((part) => part.finish);
-  const availableBodyFinishes = body.filter((part) => part.name === selectedBodyName).map((part) => part.finish);
-  const availableSwitchFinishes = switches.filter((part) => part.name === selectedSwitchName).map((part) => part.finish);
-  const availablePommelFinishes = pommel.filter((part) => part.name === selectedPommelName).map((part) => part.finish);
-  const availableEmitterNames = emitter.filter((part) => part.finish === selectedEmitterFinish).map((part) => part.name);
-  const availableSwitchNames = switches.filter((part) => part.finish === selectedSwitchFinish).map((part) => part.name);
-  const availableBodyNames = body.filter((part) => part.finish === selectedBodyFinish).map((part) => part.name);
-  const availablePommelNames = pommel.filter((part) => part.finish === selectedPommelFinish).map((part) => part.name);
+  const [selectedPart, setSelectedPart] = useState<SelectedSaberParts>({
+    emitter: {
+      name: emitterNames[0],
+      finish: "chrome",
+      partType: "emitter"
+    },
+    switches: {
+      name: switchNames[0],
+      finish: "standard",
+      partType: "switches"
+    },
+    body: {
+      name: bodyNames[0],
+      finish: "chrome",
+      partType: "body"
+    },
+    pommel: {
+      name: pommelNames[0],
+      finish: "chrome",
+      partType: "pommel"
+    },
+  });
+  const updatePart = (
+    partType: PartType,
+    field: "name" | "finish",
+    newValue: string
+  ) => {
+    setSelectedPart((currentSelectedPart) => ({
+      ...currentSelectedPart,
+      [partType]: {
+        ...currentSelectedPart[partType],
+        [field]: newValue,
+      },
+    }));
+  };
+  const availableEmitterFinishes = saberParts.emitter.filter((part) => part.name === selectedPart.emitter.name).map((part) => part.finish);
+  const availableBodyFinishes = saberParts.body.filter((part) => part.name === selectedPart.body.name).map((part) => part.finish);
+  const availableSwitchFinishes = saberParts.switches.filter((part) => part.name === selectedPart.switches.name).map((part) => part.finish);
+  const availablePommelFinishes = saberParts.pommel.filter((part) => part.name === selectedPart.pommel.name).map((part) => part.finish);
+  const availableEmitterNames = saberParts.emitter.filter((part) => part.finish === selectedPart.emitter.finish).map((part) => part.name);
+  const availableSwitchNames = saberParts.switches.filter((part) => part.finish === selectedPart.switches.finish).map((part) => part.name);
+  const availableBodyNames = saberParts.body.filter((part) => part.finish === selectedPart.body.finish).map((part) => part.name);
+  const availablePommelNames = saberParts.pommel.filter((part) => part.finish === selectedPart.pommel.finish).map((part) => part.name);
 
   return (
     <div className="saber-holster">
@@ -46,55 +66,30 @@ function App() {
         finishes={finishes}
         selectedFinish={selectedFinish}
         setSelectedFinish={setSelectedFinish}
+        selectedPart={selectedPart}
+        updatePart={updatePart}
 
-        selectedEmitterFinish={selectedEmitterFinish}
-        setSelectedEmitterFinish={setSelectedEmitterFinish}
         availableEmitterFinishes={availableEmitterFinishes}
-        selectedEmitterName={selectedEmitterName}
-        setSelectedEmitterName={setSelectedEmitterName}
         emitterNames={emitterNames}
         availableEmitterNames={availableEmitterNames}
 
-        selectedSwitchFinish={selectedSwitchFinish}
-        setSelectedSwitchFinish={setSelectedSwitchFinish}
         availableSwitchFinishes={availableSwitchFinishes}
-        selectedSwitchName={selectedSwitchName}
-        setSelectedSwitchName={setSelectedSwitchName}
         switchNames={switchNames}  
         availableSwitchNames={availableSwitchNames}
 
-        selectedBodyFinish={selectedBodyFinish}
-        setSelectedBodyFinish={setSelectedBodyFinish}
+
         availableBodyFinishes={availableBodyFinishes}
-        selectedBodyName={selectedBodyName}
-        setSelectedBodyName={setSelectedBodyName}
         bodyNames={bodyNames}
         availableBodyNames={availableBodyNames}
 
-        selectedPommelFinish={selectedPommelFinish}
-        setSelectedPommelFinish={setSelectedPommelFinish}
         availablePommelFinishes={availablePommelFinishes}
-        selectedPommelName={selectedPommelName}
-        setSelectedPommelName={setSelectedPommelName}
         pommelNames={pommelNames}
         availablePommelNames={availablePommelNames}
       />
-      <Emitter
-        selectedEmitterName={selectedEmitterName}
-        selectedEmitterFinish={selectedEmitterFinish}
-      />
-      <Switch
-        selectedSwitchName={selectedSwitchName}
-        selectedSwitchFinish={selectedSwitchFinish}
-      />
-      <Body
-        selectedBodyName={selectedBodyName}
-        selectedBodyFinish={selectedBodyFinish}
-      />
-      <Pommel
-        selectedPommelName={selectedPommelName}
-        selectedPommelFinish={selectedPommelFinish}
-      />
+      <SaberPart selectedPart={selectedPart.emitter}/>
+      <SaberPart selectedPart={selectedPart.switches}/>
+      <SaberPart selectedPart={selectedPart.body}/>
+      <SaberPart selectedPart={selectedPart.pommel}/>
     </div>
   );
 }

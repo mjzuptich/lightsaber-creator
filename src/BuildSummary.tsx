@@ -1,92 +1,77 @@
 type BuildSummaryProps = {
-  selectedEmitterFinish: string;
-  setSelectedEmitterFinish: (name: string) => void;
-  selectedEmitterName: string;
-  setSelectedEmitterName: (name: string) => void;
   emitterNames: string[];
   availableEmitterFinishes: string[];
   availableEmitterNames: string[];
+
+  selectedPart: {
+    emitter: { name: string; finish: string };
+    switches: { name: string; finish: string };
+    body: { name: string; finish: string };
+    pommel: { name: string; finish: string };
+  };
+
+  updatePart: (
+    partType: "emitter" | "switches" | "body" | "pommel",
+    field: "name" | "finish",
+    newValue: string
+  ) => void;
 
   finishes: string[];
   selectedFinish:  string;
   setSelectedFinish: (name: string) => void; 
 
-  selectedSwitchFinish: string;
-  setSelectedSwitchFinish: (name: string) => void;
-  selectedSwitchName:  string;
-  setSelectedSwitchName: (name: string) => void; 
   switchNames: string[];
   availableSwitchFinishes: string[];  
   availableSwitchNames: string[];
 
-  selectedBodyFinish: string;
-  setSelectedBodyFinish: (name: string) => void;
   bodyNames: string[];
-  selectedBodyName:  string;
-  setSelectedBodyName: (name: string) => void;
   availableBodyFinishes: string[];
   availableBodyNames: string[];
   
-  selectedPommelFinish: string;
-  setSelectedPommelFinish: (name: string) => void;
-  selectedPommelName:  string;
-  setSelectedPommelName: (name: string) => void;
   pommelNames: string[];
   availablePommelFinishes: string[];
   availablePommelNames: string[];
 };
 
 function BuildSummary({
-  setSelectedEmitterFinish,
-  selectedEmitterFinish,
+  selectedPart,
+  updatePart,
   availableEmitterFinishes,
-  selectedEmitterName,
-  setSelectedEmitterName,
   emitterNames,
   availableEmitterNames,
 
-  setSelectedSwitchFinish,
-  selectedSwitchFinish,
+
   availableSwitchFinishes,
-  selectedSwitchName,
-  setSelectedSwitchName,
   switchNames,
   availableSwitchNames,
 
-  selectedBodyFinish,
-  setSelectedBodyFinish,
   availableBodyFinishes,
-  selectedBodyName,
-  setSelectedBodyName,
   bodyNames,
   availableBodyNames,
 
-  selectedPommelFinish,
-  setSelectedPommelFinish,
   availablePommelFinishes,
-  selectedPommelName,
-  setSelectedPommelName,
   pommelNames,
   availablePommelNames,
 
 }: BuildSummaryProps) {
   const findPrevName = (
-    selectedName: string,
+    selectedPart: { name: string },
     availableNames: string[],
     setSelectedName: (name: string) => void
   ) => {
-    const currentIndex = availableNames.findIndex((name) => name === selectedName);
+    const currentIndex = availableNames.findIndex((name) => name === selectedPart.name);
     if (currentIndex === -1) return;
 
     const previousIndex = (currentIndex - 1 + availableNames.length) % availableNames.length;
     setSelectedName(availableNames[previousIndex]);
   };
+  
   const findNextName = (
-    selectedName: string,
+    selectedPart: { name: string },
     availableNames: string[],
     setSelectedName: (name: string) => void
   ) => {
-    const currentIndex = availableNames.findIndex((name) => name === selectedName);
+    const currentIndex = availableNames.findIndex((name) => name === selectedPart.name);
     if (currentIndex === -1) return;
 
     const nextIndex = (currentIndex + 1) % availableNames.length;
@@ -94,12 +79,12 @@ function BuildSummary({
   };
 
   const selectFinish = (
-    selectedFinish: string,
+    selectedPart: { finish: string },
     finishes: string[],
     setSelectedFinish: (name: string) => void,
   ) => {
     const currentFinish = finishes.findIndex(
-      (finish) => finish === selectedFinish
+      (finish) => finish === selectedPart.finish
     );
 
     const nextFinish = (currentFinish + 1) % finishes.length;
@@ -111,34 +96,34 @@ function BuildSummary({
   ) => {
     if (emitterNames.includes(nameToApply)) {
       if (availableEmitterNames.includes(nameToApply)) {
-      setSelectedEmitterName(nameToApply);
+        {updatePart("emitter", "name", nameToApply);}
       } else {
-        setSelectedEmitterFinish('standard');
-        setSelectedEmitterName(nameToApply);
+        {updatePart("emitter", "finish", 'standard');}
+        {updatePart("emitter", "name", nameToApply);}
       }
     }
     if (switchNames.includes(nameToApply)) {
       if (availableSwitchNames.includes(nameToApply)) {
-      setSelectedSwitchName(nameToApply);
+        {updatePart("switches", "name", nameToApply);}
       } else {
-        setSelectedSwitchFinish('standard');
-        setSelectedSwitchName(nameToApply);
+        {updatePart("switches", "finish", 'standard');}
+        {updatePart("switches", "name", nameToApply);}
       }
     }
     if (bodyNames.includes(nameToApply)) {
       if (availableBodyNames.includes(nameToApply)) {
-      setSelectedBodyName(nameToApply);
+        {updatePart("body", "name", nameToApply);}
       } else {
-        setSelectedBodyFinish('standard');
-        setSelectedBodyName(nameToApply);
+        {updatePart("body", "finish", 'standard');}
+        {updatePart("body", "name", nameToApply);}
       }
     }
     if (pommelNames.includes(nameToApply)) {
       if (availablePommelNames.includes(nameToApply)) {
-      setSelectedPommelName(nameToApply);
+      {updatePart("pommel", "name", nameToApply);}
       } else {
-        setSelectedPommelFinish('standard');
-        setSelectedPommelName(nameToApply);
+        {updatePart("pommel", "finish", 'standard');}
+        {updatePart("pommel", "name", nameToApply);}
       }
     }
   }
@@ -146,76 +131,81 @@ function BuildSummary({
   const alignFinish = (
     finishToApply: string,
   ) => {
-    if (availableEmitterFinishes.includes(finishToApply)) setSelectedEmitterFinish(finishToApply);
-    if (availableSwitchFinishes.includes(finishToApply)) setSelectedSwitchFinish(finishToApply);
-    if (availableBodyFinishes.includes(finishToApply)) setSelectedBodyFinish(finishToApply);
-    if (availablePommelFinishes.includes(finishToApply)) setSelectedPommelFinish(finishToApply);
+    if (availableEmitterFinishes.includes(finishToApply)) {updatePart("emitter", "finish", finishToApply);console.log("emitter finish updated to: " + finishToApply);}
+    if (availableSwitchFinishes.includes(finishToApply)) {updatePart("switches", "finish", finishToApply);console.log("switch finish updated to: " + finishToApply);}
+    if (availableBodyFinishes.includes(finishToApply)) {updatePart("body", "finish", finishToApply);console.log("body finish updated to: " + finishToApply);}
+    if (availablePommelFinishes.includes(finishToApply)) {updatePart("pommel", "finish", finishToApply);console.log("pommel finish updated to: " + finishToApply);}
   }
 
   return (
     <div className="build-summary">
       <div className="build-summary__part">
         <div className="build-summary__nav-arrow build-summary__nav-arrow--previous">
-          <button className="previous" onClick={() => findPrevName(selectedEmitterName, availableEmitterNames, setSelectedEmitterName)}></button>
+          <button className="previous" onClick={() => findPrevName(selectedPart.emitter, availableEmitterNames, (newName) => updatePart("emitter", "name", newName))}></button>
         </div>
-        <button className="set-name" onClick={() => alignPartNames(selectedEmitterName)}></button>
+         <button className="set-name" onClick={() => alignPartNames(selectedPart.emitter.name)}></button>
         <div className="build-summary__info">
-          <span className="build-summary-name">{selectedEmitterName}</span>
+          <span className="build-summary-name">{selectedPart.emitter.name}</span>
           <div className="build-summary__finish">
-            <button name="emitter-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedEmitterFinish, availableEmitterFinishes, setSelectedEmitterFinish )}><span className="build-summary__finish-name">{selectedEmitterFinish}</span><span className={`build-summary__finish-type ${selectedEmitterFinish}`}></span></button>
+            <button name="emitter-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedPart.emitter, availableEmitterFinishes, (newFinish) => updatePart("emitter", "finish", newFinish))}>
+            <span className="build-summary__finish-name">{selectedPart.emitter.finish}</span>
+            <span className={`build-summary__finish-type ${selectedPart.emitter.finish}`}></span></button>
           </div>
         </div>
-        <button className="set-name" onClick={() => alignFinish(selectedEmitterFinish)}></button>
+        <button className="set-name" onClick={() => alignFinish(selectedPart.emitter.finish)}></button>
         <div className="build-summary__nav-arrow build-summary__nav-arrow--next">
-          <button className="previous" onClick={() => findNextName(selectedEmitterName, availableEmitterNames, setSelectedEmitterName)}></button>
+          <button className="previous" onClick={() => findNextName(selectedPart.emitter, availableEmitterNames, (newName) => updatePart("emitter", "name", newName))}></button>
         </div>
       </div>
       <div className="build-summary__part">
         <div className="build-summary__nav-arrow build-summary__nav-arrow--previous">
-          <button className="previous" onClick={() => findPrevName(selectedSwitchName, availableSwitchNames, setSelectedSwitchName)}></button>
+          <button className="previous" onClick={() => findPrevName(selectedPart.switches, availableSwitchNames, (newName) => updatePart("switches", "name", newName))}></button>
         </div>
-        <button className="set-name" onClick={() => alignPartNames(selectedSwitchName)}></button>
+        <button className="set-name" onClick={() => alignPartNames(selectedPart.switches.name)}></button>
         <div className="build-summary__info">
-          <span className="build-summary-name">{selectedSwitchName}</span>
+          <span className="build-summary-name">{selectedPart.switches.name}</span>
           <div className="build-summary__finish">
-            <button name="switch-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedSwitchFinish, availableSwitchFinishes, setSelectedSwitchFinish )}><span className="build-summary__finish-name">{selectedSwitchFinish}</span><span className={`build-summary__finish-type ${selectedSwitchFinish}`}></span></button>
+            <button name="switch-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedPart.switches, availableSwitchFinishes, (newFinish) => updatePart("switches", "finish", newFinish))}>
+              <span className="build-summary__finish-name">{selectedPart.switches.finish}</span>
+              <span className={`build-summary__finish-type ${selectedPart.switches.finish}`}></span>
+            </button>
           </div>
         </div>
-        <button className="set-name" onClick={() => alignFinish(selectedSwitchFinish)}></button>
+        <button className="set-name" onClick={() => alignFinish(selectedPart.switches.finish)}></button>
         <div className="build-summary__nav-arrow build-summary__nav-arrow--next">
-          <button className="previous" onClick={() => findNextName(selectedSwitchName, availableSwitchNames, setSelectedSwitchName)}></button>
+          <button className="previous" onClick={() => findNextName(selectedPart.switches, availableSwitchNames, (newName) => updatePart("switches", "name", newName))}></button>
         </div>
       </div>
       <div className="build-summary__part">
         <div className="build-summary__nav-arrow build-summary__nav-arrow--previous">
-          <button className="previous" onClick={() => findPrevName(selectedBodyName, availableBodyNames, setSelectedBodyName)}></button>
+          <button className="previous" onClick={() => findPrevName(selectedPart.body, availableBodyNames, (newName) => updatePart("body", "name", newName))}></button>
         </div>
-        <button className="set-name" onClick={() => alignPartNames(selectedBodyName)}></button>
+        <button className="set-name" onClick={() => alignPartNames(selectedPart.body.name)}></button>
         <div className="build-summary__info">
-          <span className="build-summary-name">{selectedBodyName}</span>
+          <span className="build-summary-name">{selectedPart.body.name}</span>
           <div className="build-summary__finish">
-            <button name="body-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedBodyFinish, availableBodyFinishes, setSelectedBodyFinish )}><span className="build-summary__finish-name">{selectedBodyFinish}</span><span className={`build-summary__finish-type ${selectedBodyFinish}`}></span></button>
+            <button name="body-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedPart.body, availableBodyFinishes, (newFinish) => updatePart("body", "finish", newFinish) )}><span className="build-summary__finish-name">{selectedPart.body.finish}</span><span className={`build-summary__finish-type ${selectedPart.body.finish}`}></span></button>
           </div>
         </div>
-        <button className="set-name" onClick={() => alignFinish(selectedBodyFinish)}></button>
+        <button className="set-name" onClick={() => alignFinish(selectedPart.body.finish)}></button>
         <div className="build-summary__nav-arrow build-summary__nav-arrow--next">
-          <button className="previous" onClick={() => findNextName(selectedBodyName, availableBodyNames, setSelectedBodyName)}></button>
+          <button className="previous" onClick={() => findNextName(selectedPart.body, availableBodyNames, (newName) => updatePart("body", "name", newName))}></button>
         </div>
       </div>
       <div className="build-summary__part">
         <div className="build-summary__nav-arrow build-summary__nav-arrow--previous">
-          <button className="previous" onClick={() => findPrevName(selectedPommelName, availablePommelNames, setSelectedPommelName)}></button>
+          <button className="previous" onClick={() => findPrevName(selectedPart.pommel, availablePommelNames, (newName) => updatePart("pommel", "name", newName))}></button>
         </div>
-        <button className="set-name" onClick={() => alignPartNames(selectedPommelName)}></button>
+        <button className="set-name" onClick={() => alignPartNames(selectedPart.pommel.name)}></button>
         <div className="build-summary__info">
-          <span className="build-summary-name">{selectedPommelName}</span>
+          <span className="build-summary-name">{selectedPart.pommel.name}</span>
           <div className="build-summary__finish">
-            <button name="pommel-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedPommelFinish, availablePommelFinishes, setSelectedPommelFinish )}><span className="build-summary__finish-name">{selectedPommelFinish}</span><span className={`build-summary__finish-type ${selectedPommelFinish}`}></span></button>
+            <button name="pommel-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedPart.pommel, availablePommelFinishes, (newFinish) => updatePart("pommel", "finish", newFinish) )}><span className="build-summary__finish-name">{selectedPart.pommel.finish}</span><span className={`build-summary__finish-type ${selectedPart.pommel.finish}`}></span></button>
           </div>
         </div>
-        <button className="set-name" onClick={() => alignFinish(selectedPommelFinish)}></button>
+        <button className="set-name" onClick={() => alignFinish(selectedPart.pommel.finish)}></button>
         <div className="build-summary__nav-arrow build-summary__nav-arrow--next">
-          <button className="previous" onClick={() => findNextName(selectedPommelName, availablePommelNames, setSelectedPommelName)}></button>
+          <button className="previous" onClick={() => findNextName(selectedPart.pommel, availablePommelNames, (newName) => updatePart("pommel", "name", newName))}></button>
         </div>
       </div>
     </div>
