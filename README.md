@@ -24,6 +24,7 @@ Clone the repository and install its dependencies:
 ```bash
 npm install
 npm run dev
+```
 
 ## Project Status
 This is an ongoing personal development project used to explore React component architecture, TypeScript data modeling, state management, and reusable interface patterns.
