@@ -32,3 +32,7 @@ This is an ongoing personal development project used to explore React component 
 ## Disclaimer
 
 This is an unofficial, noncommercial fan project created for educational and portfolio purposes. Star Wars and related properties belong to their respective owners.
+
+## Screenshot
+
+![Lightsaber Creator interface](saber-builder.PNG)
