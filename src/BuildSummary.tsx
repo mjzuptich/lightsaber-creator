@@ -139,6 +139,35 @@ function BuildSummary({
 
   return (
     <div className="build-summary">
+      <div className="build-summary__part build-summary__guide">
+        <div className="build-summary__nav-arrow build-summary__nav-arrow--previous">
+          <button className="previous"></button>
+        </div>
+        <div className="build-summary__nav-arrow build-summary__nav-arrow--next">
+          <button className="next"></button>
+        </div>        
+        <div className="build-summary__guide-text">select</div>
+        <span className="build-summary__finish-type chrome"></span><span className="build-summary__guide-text">change finish</span>
+        <button className="set-name set-name--guide"></button><span  className="build-summary__guide-text">sync (if&nbsp;available)</span>
+      </div>
+      <div className="build-summary__part">
+        <div className="build-summary__nav-arrow build-summary__nav-arrow--previous">
+          <button className="previous" onClick={() => findPrevName(selectedPart.emitter, availableEmitterNames, (newName) => updatePart("emitter", "name", newName))}></button>
+        </div>
+         <button className="set-name" onClick={() => alignPartNames(selectedPart.emitter.name)}></button>
+        <div className="build-summary__info">
+          <span className="build-summary-name">{selectedPart.emitter.name}</span>
+          <div className="build-summary__finish">
+            <button name="emitter-finish" className="build-summary__finish-button" onClick={() => selectFinish( selectedPart.emitter, availableEmitterFinishes, (newFinish) => updatePart("emitter", "finish", newFinish))}>
+            <span className="build-summary__finish-name">{selectedPart.emitter.finish}</span>
+            <span className={`build-summary__finish-type ${selectedPart.emitter.finish}`}></span></button>
+          </div>
+        </div>
+        <button className="set-name" onClick={() => alignFinish(selectedPart.emitter.finish)}></button>
+        <div className="build-summary__nav-arrow build-summary__nav-arrow--next">
+          <button className="previous" onClick={() => findNextName(selectedPart.emitter, availableEmitterNames, (newName) => updatePart("emitter", "name", newName))}></button>
+        </div>
+      </div>
       <div className="build-summary__part">
         <div className="build-summary__nav-arrow build-summary__nav-arrow--previous">
           <button className="previous" onClick={() => findPrevName(selectedPart.emitter, availableEmitterNames, (newName) => updatePart("emitter", "name", newName))}></button>
